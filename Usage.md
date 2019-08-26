@@ -1,5 +1,3 @@
-Run through the steps below to get started. If you need to do anything more complex, there are some examples in the `/examples` directory of this repository. You can also [check out the full documentation on godoc.org](https://godoc.org/gopkg.in/pd93/plog.v0)
-
 1. Import the package (aliasing to `log` is recommended)
 
     ```go
