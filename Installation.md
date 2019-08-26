@@ -1,6 +1,6 @@
 ### Go Modules
 
-If you're using Go Modules (v1.12+), no installation is required. Once you've imported the package (see [usage](#usage)), PLog will be downloaded automatically when you build your software.
+If you're using Go Modules (v1.12+), no installation is required. Once you've imported the package (see [usage](https://github.com/pd93/plog/wiki/Usage)), PLog will be downloaded automatically when you build your software.
 
 ### $GOPATH
 
