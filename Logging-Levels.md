@@ -1,8 +1,8 @@
-Below is a list of all the available logging levels and their intended usage. These levels are listed in order of significance, starting with the most significant.
+On this page, you will find a list of all the available logging levels and their intended usage. These levels are listed in order of significance, starting with the most significant. When a `LogLevel` is applied to a logger, any logs of an *equal or higher significance* are reported to that logger.
 
 ## Fatal
 
-The fatal logger is the most important log level. It prints errors that cause the execution of your program to stop. The `Fatal()` function should only ever be called **once** in your program, usually in the main function. Errors should be "bubbled up" to the main function and the fatal logger (see below).
+Fatal logging should be used to report errors that cause the execution of your program to stop. A fatal function should only ever be called **once**; usually in the main function. For example:
 
 ```go
 func main() {
@@ -12,9 +12,21 @@ func main() {
 }
 ```
 
+If you need to log fatal errors to a specific logger, you can return this logger to your main function and use it there. For example:
+
+```go
+func main() {
+    if logger, err := doStuff(); err != nil {
+        logger.Fatal(err)
+    }
+}
+
+func doStuff() (logger *log.Logger, err error) { ... }
+```
+
 ## Error
 
-The error logger should be used to report **non-fatal** error messages. Programs should generally bubble up errors to the fatal logger instead of reporting them during execution. However, there are occasions when this is not possible or desireable, such as in an API endpoint. If you want to report an error, but need to program to continue executing, you should use the error logger.
+Error logging should be used to report **non-fatal** error messages. Generally speaking, Go programs should return errors to the main function and report them there. However, there are occasions when this is not possible or desireable, such as in an HTTP API endpoint. If you want to report an error, but need your program to continue execution, you should call an error function.
 
 ## Warn
 
