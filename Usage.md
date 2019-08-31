@@ -6,24 +6,24 @@
     )
     ```
 
-1. Create/open a log file
+1. Create a new file writer
 
     ```go
-	logFile, err := os.OpenFile("log.json", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
-	if err != nil {
-		return err
-	}
-	defer logFile.Close()
+    logFile, err := log.NewBufWriter("log.json", 100)
+    if err != nil {
+        return err
+    }
+    defer logFile.Close()
     ```
 
 1. Set up your loggers
 
     ```go
     // Standard logger
-	log.AddLogger("std", log.NewLogger())
+    log.AddLogger("std", log.NewLogger())
 
     // JSON file logger
-	log.AddLogger("json", log.NewJSONFileLogger(logFile))
+    log.AddLogger("json", log.NewJSONFileLogger(logFile))
     ```
 
 1. Log things!
