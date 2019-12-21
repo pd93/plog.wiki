@@ -47,4 +47,4 @@ TODO: [wiki]() | [example]()
 
 The diagram below roughly describes the flow between the above components. It is heavily simplified, but it helps to illustrate where components sit and how they interract with one another.
 
-![PLog Flow Diagram](./images/plog.png)
+![PLog Flow Diagram](./images/flow.png)
