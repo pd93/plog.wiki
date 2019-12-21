@@ -40,29 +40,21 @@ func(format, prev string) (next string, err error)
 e.g.
 
 ```go
-file, err := log.NewRotatingFile("/var/log/myapp/log-file-name-%s", func(format, prev string) (next string, err error) {
+mySequencer := func(format, prev string) (next string, err error) {
 
     // Code to determine "next" from "prev"
     // ...
 
     return fmt.Sprintf(format, next), nil
-})
+}
+
+file, err := log.NewRotatingFile("/var/log/myapp/log-file-name-%s", mySequencer)
 // Check err
 ```
 
 A sequencer function can also be assigned to a file after its creation. e.g.
 
 ```go
-err := file.SetSequencer(func(format, prev string) (next string, err error) {
-
-    // Code to determine "next" from "prev"
-    // ...
-
-    return fmt.Sprintf(format, next), nil
-})
+err := file.SetSequencer(mySequencer)
 // Check err
 ```
-
-We recommend taking a look at the included sequencers as a reference for
-
-TODO: [example]()
